@@ -522,6 +522,10 @@ void SensorsPrivate::RunOnce()
     this->updateAvailable = false;
     this->renderCv.notify_one();
   }
+  {
+    std::unique_lock<std::mutex> timeLock(this->renderUtilMutex);
+    this->updateTimeCv.notify_one();
+  }
 }
 
 //////////////////////////////////////////////////
